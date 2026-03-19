@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣 50 大 AI 公司 — 產業痛點地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper:    #f5f0e8;
+  --paper2:   #ede8df;
+  --paper3:   #e6dfd4;
+  --ink:      #2c241d;
+  --ink2:     #5a4e44;
+  --ink3:     #8a7e74;
+  --ink4:     #b5a89a;
+  --rule:     #d8d0c4;
+
+  --infra:     #4a6b30;
+  --infra-bg:  #e8f0e0;
+  --infra-mid: #c8ddb0;
+  --infra-bdr: #a8c880;
+
+  --horiz:     #7a4a2a;
+  --horiz-bg:  #f5ece0;
+  --horiz-mid: #dfc0a0;
+  --horiz-bdr: #c89870;
+
+  --vert:      #2a4a6b;
+  --vert-bg:   #e0ecf5;
+  --vert-mid:  #a0c0db;
+  --vert-bdr:  #70a0c8;
+
+  --serif: 'Noto Serif TC', serif;
+  --sans:  'Noto Sans TC', sans-serif;
+  --dm:    'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── 底紋噪點層 ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* ── 頁面內容在噪點之上 ── */
+nav, main, footer, .modal-overlay { position: relative; z-index: 1; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 2.5rem;
+  height: 54px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--serif);
+  font-size: 15px; font-weight: 600;
+  color: var(--ink); letter-spacing: .04em;
+  text-decoration: none;
+}
+.nav-brand em { font-style: italic; font-weight: 400; color: var(--ink2); }
+.nav-right { display: flex; gap: 1.5rem; align-items: center; }
+.nav-link {
+  font-family: var(--dm); font-size: 12px; letter-spacing: .06em;
+  color: var(--ink3); text-decoration: none; transition: color .2s;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-src {
+  font-family: var(--dm); font-size: 11px;
+  padding: 4px 12px; border: 1px solid var(--rule);
+  border-radius: 2px; color: var(--ink3);
+  text-decoration: none; transition: all .2s;
+}
+.nav-src:hover { border-color: var(--ink3); color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  padding: 6rem 2.5rem 4rem;
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end;
+}
+.hero-left {}
+.hero-kicker {
+  font-family: var(--dm); font-size: 11px; letter-spacing: .14em;
+  color: var(--ink3); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-kicker::before {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--ink4);
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 600; line-height: 1.2;
+  color: var(--ink); letter-spacing: -.01em;
+}
+.hero-h1 em {
+  font-style: italic; font-weight: 400;
+  color: var(--horiz);
+}
+.hero-rule {
+  width: 48px; height: 2px;
+  background: var(--ink4); margin: 1.5rem 0;
+}
+.hero-sub {
+  font-family: var(--dm); font-size: 14px;
+  color: var(--ink2); line-height: 1.8;
+}
+.hero-right {}
+.hero-counts {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+.hero-count-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: .6rem 0; border-bottom: 1px solid var(--rule);
+}
+.hero-count-row:last-child { border-bottom: none; }
+.hero-count-label { font-family: var(--dm); font-size: 12px; color: var(--ink3); letter-spacing: .04em; }
+.hero-count-num {
+  font-family: var(--serif); font-size: 1.8rem;
+  line-height: 1; font-weight: 600;
+}
+.hero-count-num.all   { color: var(--ink); }
+.hero-count-num.infra { color: var(--infra); }
+.hero-count-num.horiz { color: var(--horiz); }
+.hero-count-num.vert  { color: var(--vert); }
+.hero-footnote {
+  font-family: var(--dm); font-size: 10px; color: var(--ink4);
+  margin-top: 1rem; line-height: 1.6;
+}
+
+/* ── DIVIDER ── */
+.section-divider {
+  border: none; border-top: 1px solid var(--rule);
+  margin: 0 2.5rem;
+}
+
+/* ── FILTER ── */
+.filter-bar {
+  position: sticky; top: 54px; z-index: 90;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--rule);
+  padding: .75rem 2.5rem;
+}
+.filter-inner { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filter-sep {
+  width: 1px; height: 18px; background: var(--rule); margin: 0 4px;
+}
+.filter-label {
+  font-family: var(--dm); font-size: 10px; letter-spacing: .1em;
+  color: var(--ink4); flex-shrink: 0;
+}
+
+.cat-btn {
+  font-family: var(--dm); font-size: 11px; letter-spacing: .04em;
+  padding: 4px 12px; border-radius: 2px; cursor: pointer;
+  border: 1px solid var(--rule);
+  background: transparent; color: var(--ink3);
+  transition: all .18s;
+}
+.cat-btn:hover { color: var(--ink); border-color: var(--ink4); }
+.cat-btn.act-all   { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cat-btn.act-infra { background: var(--infra-bg); color: var(--infra); border-color: var(--infra-bdr); }
+.cat-btn.act-horiz { background: var(--horiz-bg); color: var(--horiz); border-color: var(--horiz-bdr); }
+.cat-btn.act-vert  { background: var(--vert-bg);  color: var(--vert);  border-color: var(--vert-bdr); }
+
+.sector-scroll { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.sector-scroll::-webkit-scrollbar { display: none; }
+.sector-btn {
+  font-family: var(--dm); font-size: 10px; letter-spacing: .03em;
+  padding: 3px 10px; border-radius: 20px; cursor: pointer;
+  border: 1px solid var(--rule);
+  background: transparent; color: var(--ink3);
+  white-space: nowrap; flex-shrink: 0; transition: all .15s;
+}
+.sector-btn:hover { border-color: var(--ink4); color: var(--ink); }
+.sector-btn.active { background: var(--paper3); border-color: var(--ink4); color: var(--ink2); }
+
+/* ── SEARCH ── */
+.search-wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1.25rem 2.5rem .5rem;
+  display: flex; align-items: center; gap: 16px;
+}
+.search-field {
+  flex: 1; position: relative;
+}
+.search-field input {
+  width: 100%;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 9px 14px 9px 38px;
+  color: var(--ink); font-size: 13px;
+  font-family: var(--sans);
+  transition: border-color .2s;
+}
+.search-field input:focus { outline: none; border-color: var(--ink4); }
+.search-field input::placeholder { color: var(--ink4); }
+.search-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  color: var(--ink4); font-size: 14px; pointer-events: none;
+}
+.result-count {
+  font-family: var(--dm); font-size: 11px; color: var(--ink4); white-space: nowrap;
+}
+
+/* ── GRID ── */
+.grid-wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1.25rem 2.5rem 5rem;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+/* ── CARD ── */
+.card {
+  background: #fdf8f2;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1.25rem 1.25rem 1rem;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  opacity: 0; transition: opacity .2s;
+}
+.card.infra::after { background: var(--infra); }
+.card.horiz::after { background: var(--horiz); }
+.card.vert::after  { background: var(--vert); }
+.card:hover { border-color: var(--ink4); background: #fffcf8; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(44,36,29,.06); }
+.card:hover::after { opacity: 1; }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 9px; }
+.card-name { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.card-en   { font-family: var(--dm); font-size: 11px; color: var(--ink4); margin-top: 2px; font-style: italic; }
+
+.badge {
+  font-family: var(--dm); font-size: 10px; letter-spacing: .04em;
+  padding: 2px 8px; border-radius: 2px; flex-shrink: 0;
+  margin-left: 10px; margin-top: 1px; border: 1px solid;
+}
+.badge.infra { background: var(--infra-bg); color: var(--infra); border-color: var(--infra-mid); }
+.badge.horiz { background: var(--horiz-bg); color: var(--horiz); border-color: var(--horiz-mid); }
+.badge.vert  { background: var(--vert-bg);  color: var(--vert);  border-color: var(--vert-mid); }
+
+.pain-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 9px; }
+.pain-chip {
+  font-family: var(--dm); font-size: 10px;
+  padding: 2px 7px; border-radius: 20px;
+  border: 1px solid var(--rule); color: var(--ink3);
+  background: var(--paper2);
+}
+
+.card-rule { height: 1px; background: var(--rule); margin-bottom: 9px; }
+.card-desc { font-family: var(--dm); font-size: 12px; color: var(--ink3); line-height: 1.65; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.card-year { font-family: var(--dm); font-size: 10px; color: var(--ink4); font-style: italic; }
+.card-arrow { font-size: 12px; color: var(--ink4); opacity: 0; transition: opacity .2s; }
+.card:hover .card-arrow { opacity: 1; }
+
+.empty-state {
+  text-align: center; padding: 5rem; color: var(--ink4);
+  font-family: var(--dm); font-size: 14px;
+}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(44,36,29,.5);
+  align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  max-width: 580px; width: 100%;
+  max-height: 88vh; overflow-y: auto;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(44,36,29,.18);
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+}
+
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.modal-close {
+  background: var(--paper2); border: 1px solid var(--rule);
+  color: var(--ink3); border-radius: 2px;
+  width: 30px; height: 30px; flex-shrink: 0; margin-left: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; transition: all .15s;
+}
+.modal-close:hover { color: var(--ink); border-color: var(--ink4); }
+
+.modal-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.modal-en   { font-family: var(--dm); font-size: 13px; color: var(--ink4); margin-top: 4px; font-style: italic; }
+
+.modal-meta { display: flex; gap: 8px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.modal-year { font-family: var(--dm); font-size: 12px; color: var(--ink3); }
+
+.modal-rule { height: 1px; background: var(--rule); margin: 1rem 0; }
+
+.m-label {
+  font-family: var(--dm); font-size: 10px; letter-spacing: .1em;
+  color: var(--ink4); margin: 1.2rem 0 .5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.m-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+.modal-desc { font-family: var(--dm); font-size: 14px; color: var(--ink2); line-height: 1.8; }
+.pain-grid  { display: flex; flex-wrap: wrap; gap: 6px; }
+.pain-big   { font-family: var(--dm); font-size: 11px; padding: 4px 11px; border-radius: 20px; border: 1px solid var(--rule); color: var(--ink3); background: var(--paper2); }
+.sector-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.sector-tag { font-family: var(--dm); font-size: 11px; padding: 3px 10px; border-radius: 2px; border: 1px solid var(--rule); color: var(--ink2); background: var(--paper2); }
+
+.modal-actions { display: flex; gap: 8px; margin-top: 1.8rem; }
+.btn-primary {
+  flex: 1; padding: 10px;
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 2px;
+  font-family: var(--dm); font-size: 13px; letter-spacing: .03em;
+  cursor: pointer; transition: opacity .2s;
+}
+.btn-primary:hover { opacity: .82; }
+.btn-ghost {
+  padding: 10px 16px; background: transparent; color: var(--ink3);
+  border: 1px solid var(--rule); border-radius: 2px;
+  font-family: var(--dm); font-size: 13px;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; transition: all .15s;
+}
+.btn-ghost:hover { border-color: var(--ink4); color: var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem 2.5rem;
+  background: var(--paper2);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+  flex-wrap: wrap;
+}
+.footer-brand { font-family: var(--serif); font-size: 14px; color: var(--ink2); }
+.footer-brand em { font-style: italic; font-weight: 400; }
+.footer-note { font-family: var(--dm); font-size: 11px; color: var(--ink4); line-height: 1.6; text-align: right; }
+.footer-note a { color: var(--ink3); text-decoration: none; }
+.footer-note a:hover { color: var(--ink); }
+
+/* ── ANIMATION ── */
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.card { animation: cardIn .35s ease both; }
+
+mark { background: rgba(122,74,42,.12); color: var(--horiz); border-radius: 2px; padding: 0 1px; }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 1.5rem 2.5rem; }
+  nav, .filter-bar { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .search-wrap, .grid-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  footer { padding: 1.5rem; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-note { text-align: left; }
+  .modal { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">台灣 <em>AI 50</em> 公司地圖</a>
+  <div class="nav-right">
+    <a href="#about" class="nav-link">關於</a>
+    <a href="https://www.bnext.com.tw/article/82767/ai-50" target="_blank" class="nav-src">數位時代原文 ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-kicker">2025 · 數位時代精選</div>
+      <h1 class="hero-h1">台灣 <em>50 大</em><br>AI 公司地圖</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">從基礎建設到垂直應用，盤點台灣 AI 生態系的核心力量，以及他們正在解決的真實產業痛點。</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-counts">
+        <div class="hero-count-row">
+          <span class="hero-count-label">全部公司</span>
+          <span class="hero-count-num all">50</span>
+        </div>
+        <div class="hero-count-row">
+          <span class="hero-count-label">AI 基礎建設</span>
+          <span class="hero-count-num infra">9</span>
+        </div>
+        <div class="hero-count-row">
+          <span class="hero-count-label">AI 水平應用</span>
+          <span class="hero-count-num horiz">28</span>
+        </div>
+        <div class="hero-count-row">
+          <span class="hero-count-label">AI 垂直應用</span>
+          <span class="hero-count-num vert">13</span>
+        </div>
+        <p class="hero-footnote">名單依基礎建設、垂直及水平應用分三類，照公司英文名稱字母排序。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-label">類型</span>
+    <button class="cat-btn act-all" data-cat="all" onclick="filterCat('all',this)">全部 50</button>
+    <button class="cat-btn" data-cat="infra" onclick="filterCat('infra',this)">基礎建設 9</button>
+    <button class="cat-btn" data-cat="horiz" onclick="filterCat('horiz',this)">水平應用 28</button>
+    <button class="cat-btn" data-cat="vert"  onclick="filterCat('vert',this)">垂直應用 13</button>
+    <div class="filter-sep"></div>
+    <div class="sector-scroll">
+      <button class="sector-btn active" data-sec="all"   onclick="filterSec('all',this)">所有領域</button>
+      <button class="sector-btn" data-sec="製造"  onclick="filterSec('製造',this)">智慧製造</button>
+      <button class="sector-btn" data-sec="醫療"  onclick="filterSec('醫療',this)">醫療健康</button>
+      <button class="sector-btn" data-sec="零售"  onclick="filterSec('零售',this)">零售電商</button>
+      <button class="sector-btn" data-sec="金融"  onclick="filterSec('金融',this)">金融法律</button>
+      <button class="sector-btn" data-sec="農業"  onclick="filterSec('農業',this)">農業漁業</button>
+      <button class="sector-btn" data-sec="交通"  onclick="filterSec('交通',this)">交通自駕</button>
+      <button class="sector-btn" data-sec="旅宿"  onclick="filterSec('旅宿',this)">旅宿觀光</button>
+      <button class="sector-btn" data-sec="語音"  onclick="filterSec('語音',this)">語音語言</button>
+      <button class="sector-btn" data-sec="資安"  onclick="filterSec('資安',this)">資安身分</button>
+      <button class="sector-btn" data-sec="機器人" onclick="filterSec('機器人',this)">機器人</button>
+      <button class="sector-btn" data-sec="ESG"   onclick="filterSec('ESG',this)">ESG 永續</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-field">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="qInput" placeholder="搜尋公司名稱、英文名、痛點關鍵字…" oninput="doSearch(this.value)">
+  </div>
+  <span class="result-count" id="countDisplay">共 50 家</span>
+</div>
+
+<!-- GRID -->
+<div class="grid-wrap">
+  <div class="cards-grid" id="cardsGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">— 沒有符合條件的公司 —</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-name" id="mName"></div>
+        <div class="modal-en"   id="mEn"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-meta" id="mMeta"></div>
+    <div class="modal-rule"></div>
+    <div class="m-label">公司簡介</div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="m-label">解決的痛點</div>
+    <div class="pain-grid" id="mPains"></div>
+    <div class="m-label">應用領域</div>
+    <div class="sector-grid" id="mSectors"></div>
+    <div class="modal-rule"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="mAsk">深入了解這家公司</button>
+      <a href="https://www.bnext.com.tw/article/82767/ai-50" target="_blank" class="btn-ghost">原文 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-inner">
+    <div class="footer-brand">台灣 <em>AI 50</em> 公司地圖</div>
+    <div class="footer-note">
+      資料來源：<a href="https://www.bnext.com.tw/article/82767/ai-50" target="_blank">《數位時代》台灣50大AI公司</a>（2025年3月）<br>
+      名單依基礎建設、垂直及水平應用分三類，照公司英文名稱字母排序
+    </div>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  {id:1,cat:'infra',name:'臺灣可信任生成式AI發展計畫',en:'TAIDE',year:2023,
+   desc:'由國科會推動的繁中大語言模型，是台灣首個本土AI引擎，可提升自動摘要、寫作與翻譯效率，強化台灣AI語言主權。',
+   pains:['語言模型本土化','中文生成品質低','數位主權缺乏','翻譯效率不足'],sectors:['語音']},
+  {id:2,cat:'infra',name:'奎景運算',en:'Avalanche Computing',year:2020,
+   desc:'專精超大規模運算與AI解決方案，幫客戶縮短開發時程、節省成本，曾獲多項國際創新獎，提供企業級高效能算力基礎設施。',
+   pains:['算力不足','AI開發成本高','開發週期過長','基礎設施門檻'],sectors:['製造']},
+  {id:3,cat:'infra',name:'優必達',en:'Ubitus',year:2012,
+   desc:'專精GPU虛擬化與雲端串流技術，應用領域包含遊戲、元宇宙，解決算力資源的彈性配置問題。',
+   pains:['GPU資源不足','雲端串流延遲','元宇宙算力缺口','資源調度效率'],sectors:['製造']},
+  {id:4,cat:'infra',name:'滿拓科技',en:'DeepMentor',year:2018,
+   desc:'擁有模型微小化專利技術，另為邊緣運算提供晶片與系統設計，讓AI在資源受限環境也能高效運行。',
+   pains:['端側AI部署難','模型體積過大','邊緣算力不足','IoT AI化'],sectors:['製造']},
+  {id:5,cat:'infra',name:'智百特',en:'Zettabyte',year:2024,
+   desc:'由宏碁共同創辦人鄧中和與微軟前資深副總裁古卓倫聯手創立，利用AI優化GPU運算效率的軟體公司，降低企業AI運算成本。',
+   pains:['GPU使用率低','AI運算成本高','算力調度複雜','資源浪費'],sectors:['製造']},
+  {id:6,cat:'infra',name:'潤物科技',en:'Instill AI',year:2020,
+   desc:'從數據輸入到模型部署，為用戶提供全方位的非結構化數據解決方案，簡化MLOps複雜度。',
+   pains:['非結構化數據處理','MLOps複雜','數據pipeline難建','AI落地門檻'],sectors:['製造']},
+  {id:7,cat:'infra',name:'臺灣發展軟體科技',en:'Skymizer',year:2013,
+   desc:'以編譯器起家，推出LLM版矽智財方案「EdgeThought」，提供於地端運行的LPU晶片，滿足資料不出境的隱私需求。',
+   pains:['地端LLM部署','AI晶片效率低','隱私運算需求','資料主權'],sectors:['資安']},
+  {id:8,cat:'infra',name:'繁體中文專家模型開源計畫',en:'Project TAME',year:2024,
+   desc:'台大資工系教授陳縕儂團隊與領域專家合作開發的繁中大型語言模型，補足繁中AI能力缺口，推動學術開源。',
+   pains:['繁中AI能力不足','學術開源缺口','專業領域AI','繁中語料稀缺'],sectors:['語音']},
+  {id:9,cat:'infra',name:'台智雲',en:'Taiwan AI Cloud',year:2021,
+   desc:'華碩集團創立，與國網中心合推亞洲首台商用超級電腦AIHPC、台灣首個企業繁中「福爾摩沙大模型」，榮獲2024金選年度最佳雲端運算平台獎。',
+   pains:['算力基礎建設','本土LLM缺乏','企業AI門檻高','超算資源不足'],sectors:['製造']},
+  {id:10,cat:'vert',name:'聯發科達哥',en:'MediaTek DaVinci',year:2024,
+   desc:'2024年聯發科技結合GAI與LLM技術開發平台，提供流暢自然的智慧對話，聚焦晶片端AI能力整合。',
+   pains:['晶片端AI對話','嵌入式AI能力','自然語言互動','端雲協同'],sectors:['語音']},
+  {id:11,cat:'vert',name:'達明機器人',en:'Techman Robot',year:2015,
+   desc:'台灣唯一協作型機器人品牌與生產商，產品線包括「TM AI Cobot」系列，結合原生AI引擎、機器手臂和視覺系統，另提供移動式機器人系列，搭載於AGV/AMR，提升生產靈活性和效率。',
+   pains:['人力密集製造','工廠自動化不足','視覺識別缺乏','協作安全顧慮'],sectors:['製造','機器人']},
+  {id:12,cat:'vert',name:'台灣智慧駕駛',en:'Turing Drive',year:2018,
+   desc:'致力自駕技術開發與商業化，產品「AutoDrive」可根據車型及應用環境配置感測器，已在台灣、日本、泰國等地成功部署自駕服務，應用於大型景點、港口、工業區等。',
+   pains:['園區自駕需求','末端運輸成本','司機人力缺口','自駕商業化難'],sectors:['交通']},
+  {id:13,cat:'vert',name:'智齡科技',en:'JUBO',year:2018,
+   desc:'台大教授康仕仲創立，透過AIoT推出長照機構數位化解決方案，超過730家長照機構導入，覆蓋4萬多名長者健康資訊，已進軍北美、日本及東南亞市場。',
+   pains:['長照文書負擔重','護理人力不足','長者健康監測','照護品質不均'],sectors:['醫療']},
+  {id:14,cat:'vert',name:'海盛科技',en:'Hyson Technology',year:2018,
+   desc:'漁業用AIoT，核心產品為「養好魚水產肉眼監控系統」，幫助漁民即時監控養殖魚池、提升生產效率，AI水下影像還原技術適用於智慧水產養殖和水下考古等領域。',
+   pains:['漁業損失率高','人工養殖監控難','水下可視化不足','疾病早期偵測'],sectors:['農業']},
+  {id:15,cat:'vert',name:'犀動智能',en:'Aiello',year:2019,
+   desc:'針對旅宿業提供解決方案，核心產品「小美犀AI智能語音助理」，替旅客解決各式房務需求，目前已協助超過30家飯店AI數位轉型，進軍全球2萬間房。',
+   pains:['飯店人力成本','旅客服務效率低','多語言服務難','夜間服務缺口'],sectors:['旅宿','語音']},
+  {id:16,cat:'vert',name:'亞太智能機器',en:'APMIC',year:2017,
+   desc:'推出地化模型「CaiGunn開講」，協助企業打造AI大腦、管理內部數據與知識。APMIC是NVIDIA在台唯一指定的LLM獨立軟體供應商，也是Google認證的AI技術新星。',
+   pains:['企業知識管理雜亂','RAG落地困難','LLM本土化','員工查詢效率'],sectors:['製造','語音']},
+  {id:17,cat:'vert',name:'宇見智能科技',en:'MetAI',year:2022,
+   desc:'以AI結合3D技術生成合成資料，為智慧製造、倉儲等建立真實的數位孿生條件，以優化製程、提升生產效率與品質，獲NVIDIA投資。',
+   pains:['訓練數據不足','製造製程優化','3D合成數據缺乏','數位孿生門檻'],sectors:['製造']},
+  {id:18,cat:'vert',name:'杰倫智能',en:'Profet AI',year:2018,
+   desc:'開發無程式碼機器學習平台「AutoML」，為超過160家製造業客戶提供AI解決方案。推出全球首款企業級AI治理平台AILM，幫助企業實現AI工作流程標準化。',
+   pains:['AI門檻過高','製造業轉型難','AI治理缺乏','模型管理混亂'],sectors:['製造']},
+  {id:19,cat:'vert',name:'諾生莉亞智能科技',en:'Lydia AI',year:2015,
+   desc:'從加拿大成立，開發健康風險評估模型，快速生成健康報告，提升保險服務的個人化與效率。',
+   pains:['保險核保效率低','健康評估費時','個人化保障不足','風險模型落後'],sectors:['金融','醫療']},
+  {id:20,cat:'vert',name:'德睿生醫',en:'Dentscape',year:2021,
+   desc:'以3D AI軟體自動設計假牙，如牙冠、牙橋和咬合板等，提升牙科治療效果與品質，加速牙科數位轉型。',
+   pains:['牙科設計費時','假牙精度不足','牙科數位轉型慢','技師人力成本'],sectors:['醫療']},
+  {id:21,cat:'vert',name:'七法',en:'Lawsnote',year:2016,
+   desc:'以「法學搜尋系統」、「DocPie」契約生成系統，提升法律服務效率，讓非法律專業人士也能快速處理法務事務。',
+   pains:['法律查詢費時','合約起草效率低','法務成本高','非專業人士法務難'],sectors:['金融']},
+  {id:22,cat:'vert',name:'智逸科技',en:'iCHASE',year:2021,
+   desc:'家禽養殖業AIoT，產品有智慧秤重計、AI家禽照護系統與AI雷射射鳥器，協助降低養殖風險、提升自動化管理效率。',
+   pains:['禽類養殖管理難','飼養損失率高','自動化監控不足','疫情早期預警'],sectors:['農業']},
+  {id:23,cat:'horiz',name:'沛星互動科技',en:'Appier',year:2012,
+   desc:'以AI為核心的SaaS公司，藉由AI分析消費者數據與顧客行為，替客戶進行精準個人化行銷，在亞太及全球有17個據點，已於東京證交所掛牌上市。',
+   pains:['廣告精準度低','消費者行為分析難','個人化行銷成本高','ROI追蹤困難'],sectors:['零售']},
+  {id:24,cat:'horiz',name:'永恆突觸',en:'Deeli AI',year:2023,
+   desc:'由聯發科前成員創立，總部在美國加州，整合多元資料，幫投資者提升技術偵查與投資效率，加速盡職調查流程。',
+   pains:['投資決策緩慢','技術情報分析難','盡職調查耗時','資料整合複雜'],sectors:['金融']},
+  {id:25,cat:'horiz',name:'網紅雷達',en:'Kolr',year:2018,
+   desc:'旗下網紅媒合平台iHala，獨家AI數據庫涵蓋300萬筆跨國網紅名單，為品牌提供精準KOL行銷媒合服務。',
+   pains:['網紅選擇困難','行銷ROI不透明','跨境KOL管理','假粉偵測'],sectors:['零售']},
+  {id:26,cat:'horiz',name:'城智科技',en:'aira',year:2020,
+   desc:'提供AI人臉辨識、智慧虛擬圍籬等智慧安防方案，應用於高級住宅、辦公室、工地等場域，取代傳統人力保全。',
+   pains:['傳統安防成本高','門禁管理效率低','工地安全監控','異常事件偵測'],sectors:['資安']},
+  {id:27,cat:'horiz',name:'行動貝果',en:'Mobagel',year:2015,
+   desc:'協助零售、製造、金融等產業AI轉型，只要上傳資料、定義問題並選擇訓練方向即可建模，大幅降低AI開發門檻。',
+   pains:['AI建模門檻高','跨產業轉型難','無代碼AI需求','模型部署繁瑣'],sectors:['零售','製造','金融']},
+  {id:28,cat:'horiz',name:'數位身分',en:'Authme',year:2019,
+   desc:'專門保護數位隱私，阻斷身分詐欺及協助企業實現高效合規的KYC（認識你的客戶）流程，降低金融詐欺風險。',
+   pains:['身份驗證繁瑣','詐欺風險高','KYC合規成本','數位身分安全'],sectors:['資安','金融']},
+  {id:29,cat:'horiz',name:'動見科技',en:'OmniEyes',year:2019,
+   desc:'核心產品為新世代車隊管理系統「MyFleet」，結合邊緣運算，監測車輛周圍環境是否安全，預防行車事故。',
+   pains:['車隊安全監控難','行車事故預防','車輛調度效率低','司機行為管理'],sectors:['交通']},
+  {id:30,cat:'horiz',name:'華捷智能',en:'Berry AI',year:2019,
+   desc:'透過影像辨識監控得來速和櫃檯服務效率，協助速食餐廳如麥當勞、漢堡王等進行精準人員配置。',
+   pains:['餐廳排班效率低','服務速度監控難','人力配置優化','尖峰時段應對'],sectors:['零售']},
+  {id:31,cat:'horiz',name:'海研科技',en:'Seasalt.ai',year:2020,
+   desc:'語音識別、語音合成及自然語言理解技術，為企業提供雲端通訊服務，大幅降低客服人力成本。',
+   pains:['客服人力成本高','語音辨識準確度低','多語言通訊難','客服品質不一'],sectors:['語音']},
+  {id:32,cat:'horiz',name:'奧義智慧',en:'CyCraft',year:2017,
+   desc:'為政府、警政國防、銀行和高科技製造產業提供威脅管理與資安服務，以AI技術偵測APT等進階威脅。',
+   pains:['資安威脅偵測難','APT攻擊防禦','政府資安合規','事件回應緩慢'],sectors:['資安']},
+  {id:33,cat:'horiz',name:'迪威智能',en:'Deepwave',year:2019,
+   desc:'開發音訊處理技術，致力讓電腦如人類般理解聲音，提供偵測、分離、轉錄及降噪服務，應用於會議、廣播等場景。',
+   pains:['噪音影響品質','語音轉錄準確度低','音源分離需求','聽障輔助技術'],sectors:['語音']},
+  {id:34,cat:'horiz',name:'意藍資訊',en:'eLAND',year:2007,
+   desc:'整合AI與大數據，提供AI語意分析、社群數據分析及搜尋引擎平台，協助企業掌握輿情與品牌聲譽。',
+   pains:['輿情監控費時','社群數據分析難','品牌聲譽管理','即時輿論偵測'],sectors:['零售']},
+  {id:35,cat:'horiz',name:'集雅科技',en:'GliaCloud',year:2015,
+   desc:'與YouTube等平台合作，產品可在幾分鐘之內將新聞文章、社群貼文等快速製成短影音，大幅降低影音製作門檻。',
+   pains:['內容製作成本高','影音轉換費時','社群觸及率低','短影音需求爆發'],sectors:['零售']},
+  {id:36,cat:'horiz',name:'阿物科技',en:'awoo',year:2015,
+   desc:'擅長商品數據分析與行銷自動化，為電商提供SEO、EDM行銷等服務，提升商品在搜尋引擎的曝光度。',
+   pains:['電商SEO難度高','行銷自動化缺口','商品曝光不足','轉換率偏低'],sectors:['零售']},
+  {id:37,cat:'horiz',name:'長佳智能',en:'Everfortune AI',year:2018,
+   desc:'提供醫療大數據分析、雲端生醫平台，以及客製化醫療AI解決方案，協助醫院提升臨床決策效率。',
+   pains:['醫療決策效率低','病歷數據分析難','臨床AI落地','醫療資源分配'],sectors:['醫療']},
+  {id:38,cat:'horiz',name:'律果科技',en:'LegalSign.ai',year:2019,
+   desc:'專為台灣企業設計，提供一站式合約生命週期（CLM）管理平台、AI法務助理等服務，降低法務風險與人力成本。',
+   pains:['合約管理混亂','法務人力成本高','合規風險高','合約審查費時'],sectors:['金融']},
+  {id:39,cat:'horiz',name:'玩美移動',en:'Perfect Corp.',year:2015,
+   desc:'主打AI結合AR技術，應用在美妝與時尚領域，提供虛擬試妝體驗，強調沉浸式線上購物，提升電商轉換率。',
+   pains:['試妝體驗不佳','線上轉換率低','美妝個人化難','退貨率高'],sectors:['零售']},
+  {id:40,cat:'horiz',name:'易開科技',en:'Canner',year:2016,
+   desc:'讓企業擁有統一的數據中台，可用自然語言要求AI拋取數據，近6成使用者來自歐美，解決企業數據孤島問題。',
+   pains:['數據孤島問題','非技術人員查詢難','數據民主化','BI工具門檻'],sectors:['製造']},
+  {id:41,cat:'horiz',name:'臺灣通用紡織科技',en:'Frontier.cool',year:2020,
+   desc:'推動紡織產業的數位轉型，為國際品牌實現高效、零浪費的智慧生產流程，解決快時尚帶來的環境問題。',
+   pains:['紡織庫存浪費','快時尚環境衝擊','供應鏈透明度不足','碳排放追蹤'],sectors:['製造','ESG']},
+  {id:42,cat:'horiz',name:'詠鋐智能',en:'Chimes AI',year:2020,
+   desc:'開發無需編碼的No-Code AI平台，提供高耗能產業數據、行為分析和流程自動化解方，降低企業數位轉型門檻。',
+   pains:['AI開發門檻高','流程自動化需求','能源數據管理難','非技術人員參與'],sectors:['製造']},
+  {id:43,cat:'horiz',name:'睿締國際科技',en:'HOMEE AI',year:2017,
+   desc:'提供房地產、家居產業AI解決方案，房仲用手機搖描房源可生成2D格局圖及3D格局模型，提升看房效率。',
+   pains:['房產資訊不直觀','看房效率低','室內設計成本高','裝潢溝通困難'],sectors:['零售']},
+  {id:44,cat:'horiz',name:'百威雷',en:'PowerArena',year:2017,
+   desc:'產品「HOP人因作業平台」可實現對人力密集型生產線的即時監控與數據分析，提升製造業勞工安全與生產效率。',
+   pains:['工廠勞工安全','生產線效率監控','人因工程分析','職業傷害預防'],sectors:['製造']},
+  {id:45,cat:'horiz',name:'雲象科技',en:'aetherAI',year:2015,
+   desc:'提供數位病理方案和醫療影像AI輔助診斷系統，與美國、台灣多家頂尖醫學中心有合作，提升病理診斷效率。',
+   pains:['病理診斷效率低','醫師人力不足','影像判讀誤差','病理科數位化'],sectors:['醫療']},
+  {id:46,cat:'horiz',name:'漸強實驗室',en:'Cresclab',year:2017,
+   desc:'善於整合多通路社群數據，為客戶提供行銷、銷售科技，服務IKEA、H&M、星巴克等知名品牌。',
+   pains:['多通路數據整合難','行銷成效追蹤','大品牌個人化','社群數據分散'],sectors:['零售']},
+  {id:47,cat:'horiz',name:'洞見未來',en:'Otoadd',year:2019,
+   desc:'開發結合助聽器與藍牙耳機功能的現代化聽力解決方案，提升聽損者於各種環境的體驗，降低助聽器污名化。',
+   pains:['聽損輔具落後','助聽器使用率低','高齡化聽力需求','輔具社交污名'],sectors:['醫療']},
+  {id:48,cat:'horiz',name:'永訊智庫',en:'Sustainhub',year:2019,
+   desc:'提供企業ESG多元解決方案，核心產品「Syber永續管理系統」可加速永續報告書編制，應對日益嚴苛的ESG揭露要求。',
+   pains:['ESG報告繁瑣','永續數據蒐集難','合規揭露壓力','碳盤查困難'],sectors:['ESG']},
+  {id:49,cat:'horiz',name:'雲發互動科技',en:'Super 8',year:2018,
+   desc:'專注於對話式行銷科技，協助企業整合行銷與客服數據，合作對象有UNIQLO、Pinko等知名品牌，提升顧客忠誠度。',
+   pains:['客服數據分散','對話行銷效率低','客戶忠誠度提升','全通路整合難'],sectors:['零售']},
+  {id:50,cat:'horiz',name:'慧景科技',en:'Thingnario',year:2017,
+   desc:'透過AI雲端監控、數據分析與警報，幫助能源客戶提升發電效率，實現預防性維護，減少非預期停機損失。',
+   pains:['能源設備監控難','電廠效率損失','預防性維護缺乏','非預期停機'],sectors:['ESG','製造']},
+];
+
+let activeCat='all', activeSec='all', searchQ='';
+
+function catCls(c){ return c==='infra'?'infra':c==='horiz'?'horiz':'vert'; }
+function catLbl(c){ return c==='infra'?'基礎建設':c==='horiz'?'水平應用':'垂直應用'; }
+
+function hl(t,q){
+  if(!q)return t;
+  const s=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return t.replace(new RegExp(s,'gi'),m=>`<mark>${m}</mark>`);
+}
+
+function getFiltered(){
+  const q=searchQ.trim().toLowerCase();
+  return DATA.filter(c=>{
+    if(activeCat!=='all'&&c.cat!==activeCat)return false;
+    if(activeSec!=='all'&&!c.sectors.includes(activeSec))return false;
+    if(!q)return true;
+    return c.name.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||
+      c.desc.includes(searchQ)||c.pains.some(p=>p.includes(searchQ));
+  });
+}
+
+function render(){
+  const list=getFiltered();
+  document.getElementById('countDisplay').textContent='共 '+list.length+' 家';
+  const grid=document.getElementById('cardsGrid');
+  const empty=document.getElementById('emptyState');
+  if(!list.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const q=searchQ.trim();
+  grid.innerHTML=list.map((c,i)=>`
+    <div class="card ${catCls(c.cat)}" onclick="openModal(${c.id})" style="animation-delay:${Math.min(i*.03,.5)}s">
+      <div class="card-top">
+        <div>
+          <div class="card-name">${hl(c.name,q)}</div>
+          <div class="card-en">${hl(c.en,q)}</div>
+        </div>
+        <span class="badge ${catCls(c.cat)}">${catLbl(c.cat)}</span>
+      </div>
+      <div class="pain-row">${c.pains.slice(0,3).map(p=>`<span class="pain-chip">${hl(p,q)}</span>`).join('')}</div>
+      <div class="card-rule"></div>
+      <div class="card-desc">${hl(c.desc.length>90?c.desc.slice(0,90)+'…':c.desc,q)}</div>
+      <div class="card-foot">
+        <span class="card-year">成立 ${c.year}</span>
+        <span class="card-arrow">閱讀更多 →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(cat,el){
+  activeCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>{
+    b.className='cat-btn';
+    if(b.dataset.cat===cat)b.classList.add('act-'+cat);
+  });
+  render();
+}
+function filterSec(sec,el){
+  activeSec=sec;
+  document.querySelectorAll('.sector-btn').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec));
+  render();
+}
+function doSearch(v){searchQ=v;render();}
+
+function openModal(id){
+  const c=DATA.find(x=>x.id===id);
+  document.getElementById('mName').textContent=c.name;
+  document.getElementById('mEn').textContent=c.en;
+  document.getElementById('mMeta').innerHTML=`
+    <span class="badge ${catCls(c.cat)}" style="font-size:11px;padding:3px 10px">${catLbl(c.cat)}</span>
+    <span class="modal-year">成立 ${c.year}</span>
+  `;
+  document.getElementById('mDesc').textContent=c.desc;
+  document.getElementById('mPains').innerHTML=c.pains.map(p=>`<span class="pain-big">${p}</span>`).join('');
+  document.getElementById('mSectors').innerHTML=c.sectors.map(s=>`<span class="sector-tag">${s}</span>`).join('');
+  document.getElementById('mAsk').onclick=()=>{
+    window.open(`https://claude.ai/new?q=${encodeURIComponent('請深入分析「'+c.name+'（'+c.en+'）」這家台灣AI公司：核心技術、商業模式、競爭優勢與市場前景？')},'_blank'`);
+  };
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function overlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+render();
+</script>
+</body>
+</html>
